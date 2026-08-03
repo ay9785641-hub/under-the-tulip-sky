@@ -720,4 +720,4 @@
 
   // small polyfill for requestAnimationFrame on older browsers handled by environment
 
-});
+})();
