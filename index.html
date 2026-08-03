@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Under The Tulip Sky</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle fill='%23ff7bb0' cx='50' cy='50' r='50'/%3E%3C/svg%3E">
+</head>
+<body>
+  <!-- Canvas layers -->
+  <canvas id="bgCanvas" class="bg-canvas" aria-hidden="true"></canvas>
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Loader / Intro -->
+  <div id="loader" class="loader active" role="dialog" aria-modal="true" aria-label="Loading introduction">
+    <div class="loader-inner">
+      <div class="logo">Under The Tulip Sky</div>
+      <div class="loading-ring" aria-hidden="true">
+        <div></div><div></div><div></div><div></div>
+      </div>
+      <p class="tagline">Every flower blooms for a reason...<br> This one bloomed just for you.</p>
+      <div class="swipe-hint" aria-hidden="true">
+        <div class="arrow"></div>
+        <div class="text">Swipe Left To Begin</div>
+      </div>
+      <div class="loader-actions">
+        <button id="skipIntro" class="btn ghost">Begin</button>
+        <button id="introSound" class="btn">Play Music</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Music and upload control -->
+  <div id="musicControl" class="music-control" aria-hidden="false">
+    <button id="musicToggle" aria-label="Toggle music" class="music-btn" title="Toggle ambient music">
+      <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M3 10v4h4l5 4V6L7 10H3z"/></svg>
+    </button>
+    <input id="audioUpload" type="file" accept="audio/*" title="Upload audio (optional)" aria-label="Upload audio file"/>
+    <button id="shareBtn" class="btn ghost" title="Copy shareable link">Share</button>
+  </div>
+
+  <!-- Main app -->
+  <main id="app" class="app" aria-hidden="true" role="main">
+    <div id="pages" class="pages">
+
+      <!-- Page 1 -->
+      <section class="page" data-index="1" aria-label="Greeting">
+        <div class="glass card-stage">
+          <h2 class="page-title">Hii Yogesh ji <span class="flower">🌷</span></h2>
+          <div class="typing" id="typing1" aria-live="polite"></div>
+          <div class="controls-row">
+            <button class="btn next" data-next>Continue</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Page 2: Photo -->
+      <section class="page" data-index="2" aria-label="Photo">
+        <div class="photo-stage">
+          <div class="photo-overlay" aria-hidden="true"></div>
+          <img id="userPhoto" class="user-photo" alt="Yogesh ji photo" />
+          <div class="photo-controls glass">
+            <div class="photo-text">Sometimes one smile is enough to make someone's whole day beautiful.</div>
+            <label class="file-label">
+              <input id="photoUpload" type="file" accept="image/*" aria-label="Upload photo" />
+              Upload photo of Yogesh ji
+            </label>
+            <div class="controls-row">
+              <button class="btn next" data-next>Continue</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Page 3: Cartoon under moon -->
+      <section class="page" data-index="3" aria-label="Cartoon under moon">
+        <div class="glass card-stage">
+          <div class="moon-scene" aria-hidden="true">
+            <!-- cute teddy svg -->
+            <svg class="teddy" viewBox="0 0 200 200" role="img" aria-label="teddy illustration">
+              <defs>
+                <linearGradient id="g1" x1="0" x2="1">
+                  <stop offset="0" stop-color="#ffdede"/>
+                  <stop offset="1" stop-color="#ffd1f0"/>
+                </linearGradient>
+                <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                  <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+                  <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+
+              <circle cx="100" cy="58" r="36" fill="#FFF7E8" opacity="0.95"/>
+              <g transform="translate(40,85)">
+                <ellipse cx="30" cy="30" rx="30" ry="28" fill="url(#g1)" filter="url(#glow)"/>
+                <ellipse cx="90" cy="30" rx="30" ry="28" fill="url(#g1)" filter="url(#glow)"/>
+                <ellipse cx="60" cy="70" rx="50" ry="44" fill="#FFECF0" filter="url(#glow)"/>
+                <circle cx="48" cy="58" r="8" fill="#222" />
+                <circle cx="40" cy="52" r="4" fill="#222" />
+                <circle cx="76" cy="52" r="4" fill="#222" />
+                <path d="M50 70 q10 8 20 0" stroke="#C45" stroke-width="3" fill="none" stroke-linecap="round"/>
+              </g>
+            </svg>
+          </div>
+
+          <h3 class="subtext">Every little effort becomes beautiful when it's made for someone special.</h3>
+          <div class="controls-row">
+            <button id="openGift" class="btn primary glow">🎁 Open My Little Surprise</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Page 4: Friendship Day wishes -->
+      <section class="page" data-index="4" aria-label="Friendship wishes">
+        <div class="glass wishes-stage">
+          <h2 class="page-title glow-soft">Happy Friendship Day 🌼</h2>
+          <div class="wishes-text scrollable" role="article">
+            <p>You are not my just friend, but someone who alone can makes today special for me.</p>
+            <p>I don't know what's going on in your mind today, and you don't have to explain it if you don't want to.</p>
+            <p>I just wanted to remind you that someone is quietly wishing for your smile.</p>
+            <p>Thank you for every conversation, every laugh, every little memory.</p>
+            <p>Some people become a beautiful part of our life without making any big promises... and I'm really grateful that you're one of them.</p>
+          </div>
+          <div class="controls-row">
+            <button class="btn next" data-next>Continue</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Page 5: Heart & folded letter -->
+      <section class="page" data-index="5" aria-label="Heart">
+        <div class="glass heart-stage">
+          <div class="heart-wrap">
+            <div id="heartBtn" class="heart-btn" role="button" tabindex="0" aria-pressed="false" title="Touch my heart">🫀</div>
+            <div class="touch-text">Touch my heart.</div>
+          </div>
+
+          <div id="letter" class="letter folded" aria-hidden="true">
+            <div class="letter-front">Open</div>
+            <div class="letter-inner">
+              <p>🌷 No matter what today feels like...</p>
+              <p>I hope tomorrow gives you more reasons to smile.</p>
+              <p>I'm really lucky that you came into my life. 💛🫀🧿</p>
+            </div>
+            <button id="closeLetter" class="btn ghost">Close</button>
+          </div>
+
+          <div class="controls-row">
+            <button class="btn next" data-next>Continue</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Page 6: Mini game - find the magical tulip -->
+      <section class="page" data-index="6" aria-label="Mini game">
+        <div class="glass game-stage">
+          <h3 class="page-title">Find the magical tulip</h3>
+          <p class="muted">Tap the glowing tulip. Wrong picks gently shake and show a hint.</p>
+
+          <div id="tulipGrid" class="tulip-grid" role="application" aria-label="tulip game"></div>
+
+          <div id="gameMessage" class="game-msg" aria-live="polite"></div>
+
+          <div class="controls-row">
+            <button id="gameNext" class="btn next" data-next disabled>Continue</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Page 7 -->
+      <section class="page" data-index="7" aria-label="Intimate message">
+        <div class="glass card-stage">
+          <div class="scrollable">
+            <p>We are more than just friends and even more than best friends... I can't define our relation... Hum kuch to hai... not in relationship but not just ki 'kuch nahi' hai...</p>
+            <p>Aaj jo bhi kuch aapne bola I liked it, and seriously me bahut khush hu...😊🧿</p>
+            <p>Thanks. 🫀💗</p>
+          </div>
+          <div class="controls-row">
+            <button class="btn next" data-next>Continue</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Page 8: Mini puzzle then password -->
+      <section class="page" data-index="8" aria-label="Puzzle">
+        <div class="glass puzzle-stage">
+          <h3 class="page-title">A little puzzle</h3>
+          <p class="muted">Slide tiles to reorder. When solved, enter the password to continue.</p>
+
+          <div id="puzzleBoard" class="puzzle-board" aria-hidden="false"></div>
+
+          <div id="puzzleStatus" class="muted small">Moves: <span id="moves">0</span></div>
+
+          <div id="passwordWrap" class="password-wrap" aria-hidden="true">
+            <input id="passwordInput" type="password" placeholder="Enter password" inputmode="numeric" aria-label="Enter password"/>
+            <button id="unlockBtn" class="btn">Unlock</button>
+            <div id="pwMsg" class="muted small" aria-live="polite"></div>
+          </div>
+
+          <div class="controls-row">
+            <button id="puzzleReset" class="btn ghost">Shuffle</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Page 9: Most romantic -->
+      <section class="page" data-index="9" aria-label="Romantic">
+        <div class="glass romantic-stage">
+          <h2 class="page-title glow-soft">A little truth</h2>
+          <div class="romantic-text scrollable">
+            <p>I don't expect anything from you.</p>
+            <p>I just wanted you to know that you mean a lot to me.</p>
+            <p>You really hold a special place in my heart. 🫀</p>
+            <p>Meeting you has made my life a little more beautiful.</p>
+            <p>I don't know where life will take us but I wanted to tell you that you truly matter a lot to me. 💗🫀🧿</p>
+          </div>
+          <div class="controls-row">
+            <button class="btn next" data-next>Continue</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Page 10: Why I like you -->
+      <section class="page" data-index="10" aria-label="Why I Like You">
+        <div class="glass card-stage">
+          <h2 class="page-title">Why I Like You</h2>
+          <div class="scrollable">
+            <p>I have no words. It's just I am falling for you...</p>
+            <p>Yes of course you are sooooooooo handsome.</p>
+            <p>Your eyes are just killing me unintentionally.</p>
+            <p>And your whole personality... There's just something about you that makes you so special.</p>
+          </div>
+          <div class="controls-row">
+            <button class="btn next" data-next>Continue</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Page 11: Thank You Page -->
+      <section class="page" data-index="11" aria-label="Thank You">
+        <div class="glass card-stage">
+          <h2 class="page-title">Thank you...</h2>
+          <div class="scrollable">
+            <p>Aage se kuch bhi ho share kar sakte ho.</p>
+            <p>Ese sad mat raha karo. Aap ese ache nahi lagte. Okay?</p>
+            <p>Be happy. Be safe. And always be the wonderful person you are.</p>
+          </div>
+          <div class="controls-row">
+            <button class="btn next" data-next>Continue</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Final Page -->
+      <section class="page final" data-index="12" aria-label="Final">
+        <div class="final-stage">
+          <div class="final-animation" aria-hidden="true">
+            <svg id="finalTulip" viewBox="0 0 200 200" class="final-tulip" aria-hidden="true">
+              <defs>
+                <linearGradient id="ftg" x1="0" x2="1">
+                  <stop offset="0" stop-color="#ffb3c1"/>
+                  <stop offset="1" stop-color="#ffd1a8"/>
+                </linearGradient>
+                <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+                  <feGaussianBlur stdDeviation="6" result="blur"/>
+                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+              <g filter="url(#softGlow)">
+                <path id="tulipPath" fill="url(#ftg)" d="M100 18c-6 10-22 28-22 48 0 18 12 34 22 42 10-8 22-24 22-42 0-20-16-38-22-48z"/>
+                <path fill="#7ae" d="M90 100c-22 30-28 60-6 70 4-18 12-44 18-70-3-2-9 0-12 0z"/>
+                <path fill="#9ef" d="M110 100c22 30 28 60 6 70-4-18-12-44-18-70 3-2 9 0 12 0z"/>
+                <rect x="96" y="108" width="8" height="80" rx="4" fill="#6bbf8e"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="final-text glass">
+            <h2 class="headline">Every flower blooms for someone...<br>Mine bloomed for you.</h2>
+            <div class="reveal big">I LIKE YOU</div>
+            <div class="from">— Aaru 🫀🌷</div>
+            <div class="controls-row">
+              <button id="readAgain" class="btn primary">Read Again 🌷</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
